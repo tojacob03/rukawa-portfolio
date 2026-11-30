@@ -157,10 +157,18 @@ if (mail) {
     try {
       const subject = "Analyst for 2027: " + team;
       const res = WEB3FORMS_KEY
+        // Als Formulardaten statt JSON: kein CORS-Preflight, den Web3Forms nicht immer beantwortet
         ? await fetch("https://api.web3forms.com/submit", {
           method: "POST", signal: ctl.signal,
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: "rukawaanalytics.com", botcheck: false, team, reply }),
+          body: (() => {
+            const fd = new FormData();
+            fd.append("access_key", WEB3FORMS_KEY);
+            fd.append("subject", subject);
+            fd.append("from_name", "rukawaanalytics.com");
+            fd.append("team", team);
+            fd.append("reply", reply);
+            return fd;
+          })(),
         })
         : await fetch("https://formsubmit.co/ajax/till@rukawaanalytics.com", {
           method: "POST", signal: ctl.signal,
