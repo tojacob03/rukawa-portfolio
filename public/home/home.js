@@ -135,6 +135,8 @@ if (board) {
 
 // The contact form: sends straight to my inbox (FormSubmit forwards it as an email). If that fails, it falls back to
 // an email the visitor writes themselves, with their answers already in it.
+// Web3Forms-Schlüssel (öffentlich, nur zum Senden an meine Adresse). Leer = FormSubmit.
+const WEB3FORMS_KEY = "";
 const mail = document.querySelector("[data-mail]");
 if (mail) {
   const status = document.querySelector("[data-mail-status]");
@@ -149,15 +151,22 @@ if (mail) {
       "&body=" + encodeURIComponent("Team and game: " + team + "\nReply to: " + reply + "\n\n");
     button.disabled = true;
     say("Sending …");
+    // Nie länger als 12 Sekunden warten lassen, sonst gleich der Weg über die eigene E-Mail
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 12000);
     try {
-      const res = await fetch("https://formsubmit.co/ajax/till@rukawaanalytics.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: "Analyst for 2027: " + team, _template: "table", _captcha: "false",
-          team, reply,
-        }),
-      });
+      const subject = "Analyst for 2027: " + team;
+      const res = WEB3FORMS_KEY
+        ? await fetch("https://api.web3forms.com/submit", {
+          method: "POST", signal: ctl.signal,
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: "rukawaanalytics.com", team, reply }),
+        })
+        : await fetch("https://formsubmit.co/ajax/till@rukawaanalytics.com", {
+          method: "POST", signal: ctl.signal,
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ _subject: subject, _template: "table", _captcha: "false", team, reply }),
+        });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.status);
       mail.reset();
@@ -165,6 +174,7 @@ if (mail) {
     } catch {
       say('That didn\'t go through. <a class="link" href="' + fallback + '">Send it as an email instead</a>.');
     } finally {
+      clearTimeout(timer);
       button.disabled = false;
     }
   });
