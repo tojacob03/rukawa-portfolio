@@ -116,7 +116,7 @@ const ContactSection = () => {
   };
 
   const contactMethods: { label: string; value: string; href?: string; onClick?: () => void }[] = [
-    { label: "Email", value: "to_jacob@me.com", href: "mailto:to_jacob@me.com" },
+    { label: "Email", value: "till@rukawaanalytics.com", href: "mailto:till@rukawaanalytics.com" },
     { label: "LinkedIn", value: "Till Oscar Jacob", href: "https://www.linkedin.com/in/till-oscar-jacob-846403358" },
     { label: "Discord", value: "rukawa03", onClick: () => handleCopyDiscord("rukawa03") },
     { label: "X", value: "@RukawaAnalyst", href: "https://twitter.com/RukawaAnalyst" },

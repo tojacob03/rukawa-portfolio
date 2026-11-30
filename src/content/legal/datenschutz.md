@@ -4,7 +4,7 @@ Till Oscar Jacob
 Kreienweg 15
 26197 Großenkneten
 Deutschland
-E-Mail: [to_jacob@me.com](mailto:to_jacob@me.com)
+E-Mail: [till@rukawaanalytics.com](mailto:till@rukawaanalytics.com)
 
 ## 2. Überblick
 
@@ -26,7 +26,9 @@ Auf der Startseite werden aggregierte, öffentliche Kennzahlen aus meiner Analys
 
 ## 6. Kontaktformular
 
-Wenn Sie das Kontaktformular nutzen, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht, um Ihre Anfrage zu beantworten. Zum Schutz vor Spam und Missbrauch wird beim Absenden zusätzlich Ihre IP-Adresse über den Dienst ipify (api.ipify.org) ermittelt und für eine Begrenzung der Anzahl von Nachrichten gespeichert.
+Das Formular auf der Startseite fragt nach Ihrem Team und Spiel und danach, wie ich Ihnen antworten kann (E-Mail-Adresse oder Discord-Name). Beim Absenden werden diese Angaben über den Dienst FormSubmit (formsubmit.co, Betreiber: Devro LABS) als E-Mail an mich weitergeleitet; dabei verarbeitet FormSubmit auch Ihre IP-Adresse. Weitere Informationen: [formsubmit.co/privacy.pdf](https://formsubmit.co/privacy.pdf). Ich nutze die Angaben nur, um Ihre Anfrage zu beantworten.
+
+Wenn Sie ein anderes Kontaktformular dieser Website nutzen, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht, um Ihre Anfrage zu beantworten. Zum Schutz vor Spam und Missbrauch wird beim Absenden zusätzlich Ihre IP-Adresse über den Dienst ipify (api.ipify.org) ermittelt und für eine Begrenzung der Anzahl von Nachrichten gespeichert.
 
 Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf eine Zusammenarbeit zielt, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (Interesse an der Beantwortung von Anfragen und am Schutz vor Missbrauch). Anfragen werden nach 12 Monaten automatisch gelöscht, auf Wunsch auch früher, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Die für die Begrenzung gespeicherten IP-Adressen werden nach 24 Stunden automatisch gelöscht.
 
@@ -60,6 +62,6 @@ Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Lösch
 
 **Widerspruchsrecht:** Soweit ich Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeite, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).
 
-Eine formlose Nachricht an [to_jacob@me.com](mailto:to_jacob@me.com) genügt. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, zum Beispiel bei der für mich zuständigen [Landesbeauftragten für den Datenschutz Niedersachsen](https://www.lfd.niedersachsen.de).
+Eine formlose Nachricht an [till@rukawaanalytics.com](mailto:till@rukawaanalytics.com) genügt. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, zum Beispiel bei der für mich zuständigen [Landesbeauftragten für den Datenschutz Niedersachsen](https://www.lfd.niedersachsen.de).
 
 *Stand: September 2026*

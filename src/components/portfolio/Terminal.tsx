@@ -83,7 +83,7 @@ async function runCommand(raw: string): Promise<Line[]> {
       return [{ type: "output", text: `${READING.title} - ${READING.author}.` }];
 
     case "hire":
-      window.location.href = "mailto:to_jacob@me.com?subject=Let%27s%20talk";
+      window.location.href = "mailto:till@rukawaanalytics.com?subject=Let%27s%20talk";
       return [{ type: "output", text: "opening your mail client…" }];
 
     case "":

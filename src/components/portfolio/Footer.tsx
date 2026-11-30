@@ -32,7 +32,7 @@ const Footer = () => {
           </div>
           {/* Links get a 44px tap area; the padding reaches into the gaps. */}
           <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-6 text-sm">
-            <a href="mailto:to_jacob@me.com" className="-mx-3 inline-flex min-h-11 items-center px-3 text-muted-foreground transition-colors hover:text-clash-gold">
+            <a href="mailto:till@rukawaanalytics.com" className="-mx-3 inline-flex min-h-11 items-center px-3 text-muted-foreground transition-colors hover:text-clash-gold">
               Email
             </a>
             <a

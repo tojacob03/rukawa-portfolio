@@ -133,14 +133,40 @@ if (board) {
   });
 }
 
-// The email field: builds the message with proper spaces instead of the form's plus signs.
+// The contact form: sends straight to my inbox (FormSubmit forwards it as an email). If that fails, it falls back to
+// an email the visitor writes themselves, with their answers already in it.
 const mail = document.querySelector("[data-mail]");
 if (mail) {
-  mail.addEventListener("submit", (ev) => {
+  const status = document.querySelector("[data-mail-status]");
+  const button = mail.querySelector("button");
+  const say = (html) => { status.innerHTML = html; };
+  mail.addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    const text = mail.querySelector("#team").value.trim();
-    location.href = "mailto:to_jacob@me.com?subject=" + encodeURIComponent("Analyst for 2027") +
-      "&body=" + encodeURIComponent("Team and game: " + text + "\n\n");
+    const team = mail.querySelector("#team").value.trim();
+    const reply = mail.querySelector("#reply").value.trim();
+    if (mail.querySelector("[name=_honey]").value) return;
+    const fallback = "mailto:till@rukawaanalytics.com?subject=" + encodeURIComponent("Analyst for 2027") +
+      "&body=" + encodeURIComponent("Team and game: " + team + "\nReply to: " + reply + "\n\n");
+    button.disabled = true;
+    say("Sending …");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/till@rukawaanalytics.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: "Analyst for 2027: " + team, _template: "table", _captcha: "false",
+          team, reply,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.status);
+      mail.reset();
+      say("Thanks, it's in my inbox. I'll reply to " + reply.replace(/[<>&]/g, "") + ".");
+    } catch {
+      say('That didn\'t go through. <a class="link" href="' + fallback + '">Send it as an email instead</a>.');
+    } finally {
+      button.disabled = false;
+    }
   });
 }
 
