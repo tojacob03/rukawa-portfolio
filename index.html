@@ -646,7 +646,8 @@ em { font-style: italic; }
   <section class="contact wrap" id="contact" aria-labelledby="contact-h" data-nostub>
     <div class="contact__col" data-rise>
       <h2 id="contact-h"><span>Hiring an analyst for 2027?</span> Tell me your team and game.</h2>
-      <form class="mailform" action="https://formsubmit.co/till@rukawaanalytics.com" method="post" data-mail>
+      <form class="mailform" action="https://api.web3forms.com/submit" method="post" data-mail>
+        <input type="hidden" name="access_key" value="1fa5374b-f6cb-442b-878b-f3e54efc706e">
         <label class="sr-only" for="team">Your team and game</label>
         <input class="mailform__in" id="team" name="team" type="text" placeholder="Your team and game, e.g. Brawl Stars EMEA" autocomplete="organization" required>
         <div class="field">
@@ -654,8 +655,8 @@ em { font-style: italic; }
           <input id="reply" name="reply" type="text" placeholder="Your email or Discord" autocomplete="email" required>
           <button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
         </div>
-        <input type="hidden" name="_subject" value="Analyst for 2027">
-        <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="subject" value="Analyst for 2027">
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
       </form>
       <p class="contact__next small muted" data-mail-status aria-live="polite">Goes straight to my inbox. I usually reply within a day.</p>
       <dl class="reach">
