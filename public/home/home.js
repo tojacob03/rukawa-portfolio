@@ -133,10 +133,10 @@ if (board) {
   });
 }
 
-// The contact form: sends straight to my inbox (FormSubmit forwards it as an email). If that fails, it falls back to
+// The contact form: sends straight to my inbox (Web3Forms forwards it as an email). If that fails, it falls back to
 // an email the visitor writes themselves, with their answers already in it.
 // Web3Forms-Schlüssel (öffentlich, nur zum Senden an meine Adresse). Leer = FormSubmit.
-const WEB3FORMS_KEY = "";
+const WEB3FORMS_KEY = "1fa5374b-f6cb-442b-878b-f3e54efc706e";
 const mail = document.querySelector("[data-mail]");
 if (mail) {
   const status = document.querySelector("[data-mail-status]");
@@ -146,7 +146,7 @@ if (mail) {
     ev.preventDefault();
     const team = mail.querySelector("#team").value.trim();
     const reply = mail.querySelector("#reply").value.trim();
-    if (mail.querySelector("[name=_honey]").value) return;
+    if (mail.querySelector("[name=botcheck]").checked) return;
     const fallback = "mailto:till@rukawaanalytics.com?subject=" + encodeURIComponent("Analyst for 2027") +
       "&body=" + encodeURIComponent("Team and game: " + team + "\nReply to: " + reply + "\n\n");
     button.disabled = true;
@@ -160,7 +160,7 @@ if (mail) {
         ? await fetch("https://api.web3forms.com/submit", {
           method: "POST", signal: ctl.signal,
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: "rukawaanalytics.com", team, reply }),
+          body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: "rukawaanalytics.com", botcheck: false, team, reply }),
         })
         : await fetch("https://formsubmit.co/ajax/till@rukawaanalytics.com", {
           method: "POST", signal: ctl.signal,

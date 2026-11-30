@@ -26,7 +26,7 @@ Auf der Startseite werden aggregierte, öffentliche Kennzahlen aus meiner Analys
 
 ## 6. Kontaktformular
 
-Das Formular auf der Startseite fragt nach Ihrem Team und Spiel und danach, wie ich Ihnen antworten kann (E-Mail-Adresse oder Discord-Name). Beim Absenden werden diese Angaben über den Dienst FormSubmit (formsubmit.co, Betreiber: Devro LABS) als E-Mail an mich weitergeleitet; dabei verarbeitet FormSubmit auch Ihre IP-Adresse. Weitere Informationen: [formsubmit.co/privacy.pdf](https://formsubmit.co/privacy.pdf). Ich nutze die Angaben nur, um Ihre Anfrage zu beantworten.
+Das Formular auf der Startseite fragt nach Ihrem Team und Spiel und danach, wie ich Ihnen antworten kann (E-Mail-Adresse oder Discord-Name). Beim Absenden werden diese Angaben über den Dienst Web3Forms (web3forms.com) als E-Mail an mich weitergeleitet; dabei verarbeitet Web3Forms auch Ihre IP-Adresse. Weitere Informationen: [web3forms.com/privacy](https://web3forms.com/privacy). Ich nutze die Angaben nur, um Ihre Anfrage zu beantworten.
 
 Wenn Sie ein anderes Kontaktformular dieser Website nutzen, verarbeite ich Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht, um Ihre Anfrage zu beantworten. Zum Schutz vor Spam und Missbrauch wird beim Absenden zusätzlich Ihre IP-Adresse über den Dienst ipify (api.ipify.org) ermittelt und für eine Begrenzung der Anzahl von Nachrichten gespeichert.
 
