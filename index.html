@@ -223,12 +223,15 @@ em { font-style: italic; }
 .contact__col > :not(h2) { max-width: 34rem; }
 .contact h2 { font-size: var(--step-head); line-height: 1.02; letter-spacing: -0.025em; }
 .contact h2 span { display: block; color: var(--muted); }
-.field { position: relative; margin-top: 1.75rem; }
-.field input { width: 100%; height: 4rem; border: 0; border-radius: 12px; background: var(--ink); color: var(--bg); padding: 0 4.5rem 0 1.25rem; font-size: var(--step-body); }
-.field input::placeholder { color: #59615c; }
-.field input:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+.mailform { margin-top: 1.75rem; display: grid; gap: .625rem; }
+.mailform__in, .field input { width: 100%; height: 4rem; border: 0; border-radius: 12px; background: var(--ink); color: var(--bg); padding: 0 1.25rem; font-size: var(--step-body); }
+.field input { padding-right: 4.5rem; }
+.mailform__in::placeholder, .field input::placeholder { color: #59615c; }
+.mailform__in:focus, .field input:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+.field { position: relative; }
 .field button { position: absolute; right: .5rem; top: 50%; translate: 0 -50%; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--bg); color: var(--ink); display: grid; place-items: center; transition: transform var(--t-press) var(--ease-out); }
 .field button:active { transform: scale(.94); }
+.field button:disabled { opacity: .5; }
 .contact__next { margin-top: 1rem; }
 .reach { margin-top: 4.5rem; display: grid; gap: .75rem; font-size: var(--step-small); }
 .reach div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; }
@@ -321,7 +324,7 @@ em { font-style: italic; }
         "jobTitle": "Esports Analyst",
         "description": "Esports analyst: opponent reports from raw match logs. The Clash Royale players he prepared finished Top 4 and Top 8 at the CRL World Finals 2026.",
         "image": "https://rukawaanalytics.com/og/default.jpg",
-        "email": "mailto:to_jacob@me.com",
+        "email": "mailto:till@rukawaanalytics.com",
         "sameAs": [
           "https://twitter.com/RukawaAnalyst",
           "https://www.linkedin.com/in/till-oscar-jacob-846403358"
@@ -643,15 +646,20 @@ em { font-style: italic; }
   <section class="contact wrap" id="contact" aria-labelledby="contact-h" data-nostub>
     <div class="contact__col" data-rise>
       <h2 id="contact-h"><span>Hiring an analyst for 2027?</span> Tell me your team and game.</h2>
-      <form class="field" action="mailto:to_jacob@me.com" method="get" data-mail>
+      <form class="mailform" action="https://formsubmit.co/till@rukawaanalytics.com" method="post" data-mail>
         <label class="sr-only" for="team">Your team and game</label>
-        <input id="team" name="body" type="text" placeholder="For example: our Brawl Stars team, EMEA" autocomplete="organization" required>
-        <input type="hidden" name="subject" value="Analyst for 2027">
-        <button type="submit" aria-label="Write the email"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+        <input class="mailform__in" id="team" name="team" type="text" placeholder="Your team and game, e.g. Brawl Stars EMEA" autocomplete="organization" required>
+        <div class="field">
+          <label class="sr-only" for="reply">Where I can reply: email or Discord</label>
+          <input id="reply" name="reply" type="text" placeholder="Your email or Discord" autocomplete="email" required>
+          <button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+        </div>
+        <input type="hidden" name="_subject" value="Analyst for 2027">
+        <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
       </form>
-      <p class="contact__next small muted">This opens an email to me with your answer already in it.</p>
+      <p class="contact__next small muted" data-mail-status aria-live="polite">Goes straight to my inbox. I usually reply within a day.</p>
       <dl class="reach">
-        <div><dt>Email</dt><dd><a class="link" href="mailto:to_jacob@me.com">to_jacob@me.com</a></dd></div>
+        <div><dt>Email</dt><dd><a class="link" href="mailto:till@rukawaanalytics.com">till@rukawaanalytics.com</a></dd></div>
         <div><dt>Call</dt><dd><a class="link" href="https://cal.com/tilloscar" target="_blank" rel="noopener">cal.com/tilloscar</a></dd></div>
         <div><dt>Elsewhere</dt><dd><a class="link" href="https://twitter.com/RukawaAnalyst" target="_blank" rel="noopener">X</a>, <a class="link" href="https://www.linkedin.com/in/till-oscar-jacob-846403358" target="_blank" rel="noopener">LinkedIn</a></dd></div>
       </dl>

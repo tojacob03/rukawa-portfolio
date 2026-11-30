@@ -7,7 +7,7 @@ Deutschland
 
 ## Kontakt
 
-E-Mail: [to_jacob@me.com](mailto:to_jacob@me.com)
+E-Mail: [till@rukawaanalytics.com](mailto:till@rukawaanalytics.com)
 Kontaktformular: [rukawaanalytics.com/#contact](https://rukawaanalytics.com/#contact)
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
