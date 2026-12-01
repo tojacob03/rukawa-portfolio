@@ -6,7 +6,7 @@ summary: The public Brawl Stars tools are built for ranked players. A team prepa
 date: 2026-11-13
 metric: 25
 metricLabel: games the official battle log keeps per player; Draft Room stores every sync
-stats: 27 : 1 | weight of a game between two teams against a ranked game; 20 | games a map record needs before it outweighs the prior; 78 | automated tests, from the model to the sync
+stats: 27 : 1 | weight of a game between two teams against a ranked game; 20 | games a map record needs before it outweighs the prior; 84 | automated tests, from the model to the report
 ogImage: /og/draft-room.png
 role: Design, build & analysis
 stack: TypeScript, React, TanStack Start, Postgres, Brawl Stars API
@@ -45,7 +45,11 @@ The same parts drive a practice mode. The bot does not draft what is best; it dr
 
 Match prep puts the opponent's map pool next to ours and combines both records into the chance to win one game on each map. A set is a best of three, so that becomes the chance to win two games first, p²(3−2p): 60 % per game is 65 % per set. Treating a map as a single game, as my first version did, understates every favourite. Then it plays the map draft through, each team taking its best open map, computes the match as first to three sets over that order, and says which side to choose and which two global bans hurt the opponent most.
 
-Below that come the opponent's meetings with other tracked teams, rebuilt from the battle logs into sets and matches: which looked like the real format, their set record per mode, the mode they open with, the mode they never play. What the logs can't show, the map draft and the bans, I enter from the VOD in about two minutes per match; the page then shows the opponent's global bans, their first map pick and their blind bans per mode.
+Below that come the opponent's meetings with other tracked teams, rebuilt from the battle logs into sets and matches: which looked like the real format, their set record per mode, the mode they open with, the mode they never play. A match played in the competitive format already holds the maps, the picks, the blind bans and the score of every set, so Draft Room turns it into an official draft on its own. Two things never reach a battle log. Who picked which map follows from the rulebook's A-B-A-B order; only which team was A is unknown, and one click swaps the sides. The global bans are suggested: brawlers that matter on that match's maps but appear in no set at all, each given to the team whose opponent plays it more. I check them against the VOD and save. The page then shows the opponent's global bans, their first map pick and their blind bans per mode.
+
+## What the coach gets
+
+All of this ends in one report per opponent, as a link or a PDF. It starts with what they do against other teams: their sets and format matches, their global bans and first map picks. Then one sheet per map they are likely to pick or leave open, with the brawlers they play there, the record and what to ban. A ban response shows what they pick when their main brawler is gone, and a form section compares the last two weeks with the weeks before, but only once there is enough history to compare; a team I have tracked for ten days gets no trend it cannot support. Every number says which games it comes from, and team games and ranked are never mixed without saying so.
 
 ![Map page: the layout, the five best brawlers right now and the full tier list for Hard Rock Mine](/projects/draft-room/map-page.jpg)
 
