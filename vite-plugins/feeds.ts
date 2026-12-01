@@ -383,6 +383,10 @@ ${work}
 
 ${projects}
 
+## What others say
+
+- [Morten on X, 8 Nov 2026](https://x.com/mortenroyale/status/2119305735058203116): "TOP 4 IN CRL WORLD FINALS! Really proud of @trainerlore and @RukawaAnalyst, they spent so much time preparing and helping me."
+
 ## More
 
 - [Home](${SITE_URL}/): results, testimonials and contact
