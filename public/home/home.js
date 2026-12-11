@@ -141,7 +141,8 @@ const mail = document.querySelector("[data-mail]");
 if (mail) {
   const status = document.querySelector("[data-mail-status]");
   const button = mail.querySelector("button");
-  const say = (html) => { status.innerHTML = html; };
+  const say = (html, sent = false) => { status.innerHTML = html; status.classList.toggle("is-sent", sent); };
+  let undo;
   mail.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const team = mail.querySelector("#team").value.trim();
@@ -178,7 +179,11 @@ if (mail) {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || String(data.success) !== "true") throw new Error(data.message || res.status);
       mail.reset();
-      say("Thanks, it's in my inbox. I'll reply to " + reply.replace(/[<>&]/g, "") + ".");
+      say("Thanks, it's in my inbox. I'll reply to " + reply.replace(/[<>&]/g, "") + ".", true);
+      // The arrow turns into a check for a moment, then the button is ready for another message
+      clearTimeout(undo);
+      button.classList.add("is-done");
+      undo = setTimeout(() => button.classList.remove("is-done"), 2600);
     } catch {
       say('That didn\'t go through. <a class="link" href="' + fallback + '">Send it as an email instead</a>.');
     } finally {

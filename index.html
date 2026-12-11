@@ -223,16 +223,24 @@ em { font-style: italic; }
 .contact__col > :not(h2) { max-width: 34rem; }
 .contact h2 { font-size: var(--step-head); line-height: 1.02; letter-spacing: -0.025em; }
 .contact h2 span { display: block; color: var(--muted); }
+.contact__lead { margin-top: 1.25rem; font-size: var(--step-lead); line-height: 1.35; }
 .mailform { margin-top: 1.75rem; display: grid; gap: .625rem; }
 .mailform__in, .field input { width: 100%; height: 4rem; border: 0; border-radius: 12px; background: var(--ink); color: var(--bg); padding: 0 1.25rem; font-size: var(--step-body); }
 .field input { padding-right: 4.5rem; }
 .mailform__in::placeholder, .field input::placeholder { color: #59615c; }
 .mailform__in:focus, .field input:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
 .field { position: relative; }
-.field button { position: absolute; right: .5rem; top: 50%; translate: 0 -50%; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--bg); color: var(--ink); display: grid; place-items: center; transition: transform var(--t-press) var(--ease-out); }
+.field button { position: absolute; right: .5rem; top: 50%; translate: 0 -50%; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); display: grid; place-items: center; transition: transform var(--t-press) var(--ease-out); }
 .field button:active { transform: scale(.94); }
 .field button:disabled { opacity: .5; }
+/* sent: the arrow turns into a check where the visitor is looking, the line below confirms in words */
+.field button svg { grid-area: 1 / 1; }
+.send__check { opacity: 0; }
+.field button.is-done { background: var(--accent); color: var(--accent-ink); }
+.field button.is-done .send__arrow { opacity: 0; }
+.field button.is-done .send__check { opacity: 1; }
 .contact__next { margin-top: 1rem; }
+.contact__next.is-sent { color: var(--accent); }
 .reach { margin-top: 4.5rem; display: grid; gap: .75rem; font-size: var(--step-small); }
 .reach div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; }
 .reach dt { color: var(--muted); }
@@ -250,6 +258,13 @@ em { font-style: italic; }
   .marquee__track { will-change: transform; }
   .verb__pic .ui { transition: opacity var(--t-reveal) ease, transform 1.2s var(--ease-out); transform: scale(.94); }
   .verb.is-in .verb__pic .ui { transform: none; }
+  .field button { transition: transform var(--t-press) var(--ease-out), background-color var(--t-ui) var(--ease-out), color var(--t-ui) var(--ease-out); }
+  .field button svg { transition: opacity var(--t-ui) var(--ease-out), scale var(--t-ui) var(--ease-out); }
+  .send__check { scale: .6; }
+  .send__check path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .field button.is-done .send__arrow { scale: .6; }
+  .field button.is-done .send__check { scale: 1; }
+  .field button.is-done .send__check path { stroke-dashoffset: 0; transition: stroke-dashoffset 360ms var(--ease-out) 90ms; }
 }
 
 /* ---------- tablet and phone ---------- */
@@ -300,6 +315,7 @@ em { font-style: italic; }
   .lists { gap: 2.5rem; }
   .contact { padding-block: 7.5rem; }
   .contact h2 { font-size: var(--step-lead); line-height: 1.2; }
+  .contact__lead { font-size: var(--step-body); line-height: 1.5; }
   .reach div { grid-template-columns: 1fr; gap: .1rem; }
   .stub { display: none; }
 }
@@ -506,7 +522,7 @@ em { font-style: italic; }
           "name": "Is Rukawa available for a team in 2027?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. He is open to League of Legends and Brawl Stars teams for the 2027 season, remote and in all regions. Contact: till@rukawaanalytics.com, X @RukawaAnalyst or Discord rukawa03."
+            "text": "Yes. He is open to League of Legends and Brawl Stars teams for the 2027 season, remote and in all regions. He preps one match for free, so a team can judge the work before it decides. Contact: till@rukawaanalytics.com, X @RukawaAnalyst or Discord rukawa03."
           }
         },
         {
@@ -740,14 +756,15 @@ em { font-style: italic; }
   <section class="contact wrap" id="contact" aria-labelledby="contact-h" data-nostub>
     <div class="contact__col" data-rise>
       <h2 id="contact-h"><span>Hiring an analyst for 2027?</span> Tell me your team and game.</h2>
+      <p class="contact__lead">I&rsquo;ll prep one match for free, so you can judge the work before you decide.</p>
       <form class="mailform" action="https://api.web3forms.com/submit" method="post" data-mail>
         <input type="hidden" name="access_key" value="1fa5374b-f6cb-442b-878b-f3e54efc706e">
         <label class="sr-only" for="team">Your team and game</label>
-        <input class="mailform__in" id="team" name="team" type="text" placeholder="Your team and game, e.g. Brawl Stars EMEA" autocomplete="organization" required>
+        <input class="mailform__in" id="team" name="team" type="text" placeholder="Team and game, e.g. Brawl Stars EMEA" autocomplete="organization" required>
         <div class="field">
           <label class="sr-only" for="reply">Where I can reply: email or Discord</label>
           <input id="reply" name="reply" type="text" placeholder="Your email or Discord" autocomplete="email" required>
-          <button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+          <button type="submit" aria-label="Send"><svg class="send__arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M9.5 4.5 14 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg><svg class="send__check" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5 7.5 13.5 14.5 5" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
         </div>
         <input type="hidden" name="subject" value="Analyst for 2027">
         <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
