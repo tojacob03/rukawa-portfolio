@@ -175,7 +175,7 @@ em { font-style: italic; }
 .board__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 1rem; }
 .board__head strong { font-weight: 500; font-size: var(--step-lead); }
 .decks { display: grid; gap: .5rem; }
-.deck { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; align-items: center; width: 100%; text-align: left; padding: .9rem 1rem; background: var(--raise); min-height: 3.25rem; transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
+.deck { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; align-items: center; width: 100%; text-align: left; padding: .9rem 1rem; border: 0; background: var(--raise); cursor: pointer; min-height: 3.25rem; transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
 .deck:active { transform: scale(.985); }
 .deck__name { font-size: var(--step-body); }
 .deck__pct { font-variant-numeric: tabular-nums lining-nums; }
@@ -186,7 +186,8 @@ em { font-style: italic; }
 .deck[aria-pressed="true"] .deck__meter i { width: 0; }
 .deck.is-top .deck__name::after { content: "  most likely next"; font-style: italic; color: var(--accent); }
 .board__note { margin-top: 1rem; }
-.board__reset { margin-top: 1rem; }
+/* the reset reads as a link, not as the browser's grey button */
+.board__reset { margin-top: .5rem; padding: .5rem 0; border: 0; background: none; cursor: pointer; }
 @media (hover: hover) and (pointer: fine) { .deck:hover { background: #33403b; } .deck[aria-pressed="true"]:hover { background: var(--surface); } }
 
 /* ---------- work: big names, fixed preview ---------- */
@@ -309,7 +310,17 @@ em { font-style: italic; }
   .voice__who { padding: 1.5rem; min-height: 6rem; }
   .verb { font-size: 6rem; padding-bottom: calc(var(--margin) + 10rem); }
   .verb__note { right: var(--margin); max-width: none; font-size: 1rem; }
-  .ui { font-size: var(--step-small); }
+  /* the drawn screens fit the phone: tighter cells, deck names may wrap, the battle log drops the date column
+     (event, game, deck and result carry the story), and below 360px the event column as well */
+  .ui { font-size: .875rem; }
+  .ui__bar { padding: .9rem 1rem; gap: 1rem; }
+  .ui__bar span:last-child, [data-ui="remaining decks"] td:last-child { white-space: nowrap; }
+  .ui td, .ui th { padding: .8rem .75rem; white-space: normal; }
+  .ui td:first-child, .ui th:first-child { padding-left: 1rem; }
+  .ui__bars { padding: 1.5rem 1rem; gap: 1.25rem; }
+  .ui__bars div { grid-template-columns: 6.5em 1fr 2em; gap: .75rem; }
+  [data-ui="battle log"] tr > :first-child { display: none; }
+  [data-ui="battle log"] tr > :nth-child(2) { padding-left: 1rem; }
   .about__row { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr 1fr; }
   .lists { gap: 2.5rem; }
@@ -318,6 +329,17 @@ em { font-style: italic; }
   .contact__lead { font-size: var(--step-body); line-height: 1.5; }
   .reach div { grid-template-columns: 1fr; gap: .1rem; }
   .stub { display: none; }
+}
+@media (max-width: 359px) {
+  [data-ui="battle log"] tr > :nth-child(2) { display: none; }
+  [data-ui="battle log"] tr > :nth-child(3) { padding-left: 1rem; }
+}
+/* With reduced motion the name stands still, so it is shown once, on the page margin, at a size that fits the
+   screen (the name is 5.6em wide; the divisor leaves room for a desktop scrollbar). */
+@media (prefers-reduced-motion: reduce) {
+  .marquee { padding-inline: var(--margin); font-size: min(var(--step-display), calc((100vw - 2 * var(--margin)) / 5.9)); }
+  .marquee__track > span { padding-right: 0; }
+  .marquee__track > span + span, .marquee__sep { display: none; }
 }
 </style>
 <script data-home>document.documentElement.classList.add('mo');setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500)</script>

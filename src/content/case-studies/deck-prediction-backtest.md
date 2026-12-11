@@ -10,6 +10,7 @@ stats: 5,334 | duels replayed, each predicted only from earlier games; 40 % | of
 role: Analysis & build
 stack: Python, PostgreSQL, TypeScript
 featured: true
+ogImage: /og/deck-prediction-backtest.png
 ---
 
 ## Why I measured it
