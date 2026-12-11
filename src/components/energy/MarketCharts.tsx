@@ -26,45 +26,52 @@ export const RenewablesScatter = ({ daily }: { daily: EnergyDashboard["daily"] }
     .filter((d) => d.re_share !== null)
     .map((d) => ({ date: d.date, share: (d.re_share as number) * 100, price: d.avg_price }));
 
+  // One description for the whole chart; Recharts marks every dot as its own image without a name.
   return (
-    <div className="h-72 w-full">
-      <ResponsiveContainer width="100%" height="100%">
-        <ScatterChart margin={{ top: 8, right: 8, bottom: 20, left: 0 }}>
-          <CartesianGrid stroke="hsl(var(--border))" />
-          <XAxis
-            type="number"
-            dataKey="share"
-            domain={[0, "auto"]}
-            tick={axisTick}
-            tickFormatter={(v) => `${fmtNumber(v, 0)} %`}
-            label={{ value: "Wind- und Solaranteil am Verbrauch", position: "insideBottom", offset: -12, ...axisTick }}
-          />
-          <YAxis
-            type="number"
-            dataKey="price"
-            tick={axisTick}
-            width={48}
-            tickFormatter={(v) => fmtNumber(v, 0)}
-          />
-          <Tooltip
-            cursor={{ stroke: "hsl(var(--border))" }}
-            contentStyle={tooltipStyle}
-            content={({ active, payload }) => {
-              if (!active || !payload?.length) return null;
-              const p = payload[0].payload as (typeof data)[number];
-              return (
-                <div style={tooltipStyle} className="px-2.5 py-1.5">
-                  <div className="font-medium">{fmtLongDate(p.date)}</div>
-                  <div className="text-muted-foreground">
-                    Ø {fmtNumber(p.price, 1)} €/MWh bei {fmtNumber(p.share, 0)} % Wind und Solar
+    <div
+      className="h-72 w-full"
+      role="img"
+      aria-label="Streudiagramm, ein Punkt pro Tag: waagerecht der Wind- und Solaranteil am Verbrauch, senkrecht der Tagesdurchschnittspreis in €/MWh"
+    >
+      <div className="h-full w-full" aria-hidden="true">
+        <ResponsiveContainer width="100%" height="100%">
+          <ScatterChart margin={{ top: 8, right: 8, bottom: 20, left: 0 }}>
+            <CartesianGrid stroke="hsl(var(--border))" />
+            <XAxis
+              type="number"
+              dataKey="share"
+              domain={[0, "auto"]}
+              tick={axisTick}
+              tickFormatter={(v) => `${fmtNumber(v, 0)} %`}
+              label={{ value: "Wind- und Solaranteil am Verbrauch", position: "insideBottom", offset: -12, ...axisTick }}
+            />
+            <YAxis
+              type="number"
+              dataKey="price"
+              tick={axisTick}
+              width={48}
+              tickFormatter={(v) => fmtNumber(v, 0)}
+            />
+            <Tooltip
+              cursor={{ stroke: "hsl(var(--border))" }}
+              contentStyle={tooltipStyle}
+              content={({ active, payload }) => {
+                if (!active || !payload?.length) return null;
+                const p = payload[0].payload as (typeof data)[number];
+                return (
+                  <div style={tooltipStyle} className="px-2.5 py-1.5">
+                    <div className="font-medium">{fmtLongDate(p.date)}</div>
+                    <div className="text-muted-foreground">
+                      Ø {fmtNumber(p.price, 1)} €/MWh bei {fmtNumber(p.share, 0)} % Wind und Solar
+                    </div>
                   </div>
-                </div>
-              );
-            }}
-          />
-          <Scatter data={data} fill={ENERGY_COLORS.cheap} fillOpacity={0.7} isAnimationActive={false} />
-        </ScatterChart>
-      </ResponsiveContainer>
+                );
+              }}
+            />
+            <Scatter data={data} fill={ENERGY_COLORS.cheap} fillOpacity={0.7} isAnimationActive={false} />
+          </ScatterChart>
+        </ResponsiveContainer>
+      </div>
     </div>
   );
 };

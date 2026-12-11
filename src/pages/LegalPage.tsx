@@ -43,7 +43,7 @@ const LegalPage = ({ page }: LegalPageProps) => {
             <ArrowLeft className="h-4 w-4" />
             Back to home
           </Link>
-          <h1 className="mt-8 text-4xl font-semibold gradient-primary bg-clip-text text-transparent sm:text-5xl">
+          <h1 className="mt-8 hyphens-auto text-[2rem] font-semibold gradient-primary bg-clip-text text-transparent min-[360px]:text-4xl sm:text-5xl">
             {title}
           </h1>
           <div

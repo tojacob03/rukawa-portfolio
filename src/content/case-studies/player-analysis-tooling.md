@@ -10,6 +10,7 @@ stats: 2-5 | duel slots profiled separately; 8 | cards hashed into one deck iden
 role: Design, build & analysis
 stack: React, TypeScript, Supabase, Postgres
 featured: true
+ogImage: /og/player-analysis-tooling.png
 ---
 
 ## The problem

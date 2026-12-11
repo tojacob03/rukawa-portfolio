@@ -26,7 +26,13 @@ const PriceHeatmap = ({ cells }: PriceHeatmapProps) => {
 
   return (
     <div>
-      <div className="overflow-x-auto">
+      {/* scrolls sideways on phones, so it takes focus for keyboard scrolling */}
+      <div
+        className="overflow-x-auto rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        tabIndex={0}
+        role="region"
+        aria-label="Durchschnittspreis nach Wochentag und Stunde"
+      >
         <div
           className="grid min-w-[560px] gap-[3px]"
           style={{ gridTemplateColumns: "2rem repeat(24, minmax(0, 1fr))" }}

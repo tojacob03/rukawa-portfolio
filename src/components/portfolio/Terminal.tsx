@@ -23,8 +23,9 @@ const HELP_LINES = [
 ];
 
 const ABOUT_LINES = [
-  "Clash Royale analyst, and the person who built the tooling behind this site.",
-  "Currently supporting Solo CRL prep for Tier-1 players on the road to Worlds 2026.",
+  "Esports analyst, and the person who built the tooling behind this site.",
+  "Prepared Morten (Top 4) and Viiper (Top 8) for the CRL World Finals 2026.",
+  "Open for League of Legends and Brawl Stars teams in 2027.",
 ];
 
 async function runCommand(raw: string): Promise<Line[]> {

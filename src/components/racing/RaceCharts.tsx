@@ -125,7 +125,7 @@ export const PitCrewBars = ({ crews }: { crews: SeasonPayload["pit_crews"] }) =>
             />
           </span>
           <span className="text-right text-muted-foreground">
-            {fmtSec(c.median_stop)} s <span className="text-muted-foreground/60">(best {c.best_stop.toFixed(1)})</span>
+            {fmtSec(c.median_stop)} s <span className="text-muted-foreground/80">(best {c.best_stop.toFixed(1)})</span>
           </span>
         </li>
       ))}

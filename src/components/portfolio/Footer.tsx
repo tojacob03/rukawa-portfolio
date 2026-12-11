@@ -28,7 +28,7 @@ const Footer = () => {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-lg font-semibold text-foreground">Rukawa</p>
-            <p className="text-sm text-muted-foreground">Till Oscar Jacob, Clash Royale analyst for Solo CRL</p>
+            <p className="text-sm text-muted-foreground">Till Oscar Jacob, esports analyst. Open for LoL and Brawl Stars teams in 2027.</p>
           </div>
           {/* Links get a 44px tap area; the padding reaches into the gaps. */}
           <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-6 text-sm">
