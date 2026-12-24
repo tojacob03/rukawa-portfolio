@@ -9,6 +9,8 @@ export interface CaseStudy {
   title: string;
   summary: string;
   date: string;
+  /** Day of the last larger rewrite, shown next to the date. */
+  updated?: string;
   /** Headline number shown large on the /work card and the detail page. */
   metric?: string;
   metricLabel?: string;
@@ -26,7 +28,7 @@ export interface CaseStudy {
   /** Closing link under the article; defaults to the contact section. */
   ctaLabel?: string;
   ctaHref?: string;
-  /** Raw markdown body (frontmatter stripped) - render with `marked`. */
+  /** Raw markdown body (frontmatter stripped) - render with renderCaseStudy(). */
   content: string;
 }
 
@@ -39,6 +41,7 @@ export interface CaseStudy {
 //   title: The title
 //   summary: One or two sentences.
 //   date: 2026-10-01
+//   updated: 2026-12-24                    (optional, day of the last larger rewrite)
 //   metric: 1,000                          (optional)
 //   metricLabel: battles per profile       (optional)
 //   stats: 3 | duel slots; 12 | modes      (optional, "value | label" pairs split by ";")
@@ -102,6 +105,7 @@ export const caseStudies: CaseStudy[] = Object.values(files)
       title: data.title,
       summary: data.summary ?? "",
       date: data.date ?? "",
+      updated: data.updated || undefined,
       metric: data.metric || undefined,
       metricLabel: data.metricLabel || undefined,
       stats: parseStats(data.stats),
