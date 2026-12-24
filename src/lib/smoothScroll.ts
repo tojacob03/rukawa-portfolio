@@ -40,13 +40,16 @@ export function scrollToSection(id: string) {
   }
 }
 
-/** Jump to the top instantly (used on route changes). */
+/**
+ * Jump to the top instantly (used on route changes).
+ *
+ * Both calls are needed: right after the browser has moved the page itself
+ * (focus on a link further down), Lenis still believes it is at 0 and skips
+ * the jump, so the new page would open somewhere in the middle.
+ */
 export function resetScroll() {
-  if (instance) {
-    instance.scrollTo(0, { immediate: true, force: true });
-  } else {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }
+  instance?.scrollTo(0, { immediate: true, force: true });
+  window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
 }
 
 /** Smoothly scroll to the top of the page. */
