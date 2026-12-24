@@ -4,7 +4,7 @@ import { marked } from "marked";
 import { ArrowLeft } from "lucide-react";
 import SiteNav from "@/components/portfolio/SiteNav";
 import Footer from "@/components/portfolio/Footer";
-import { caseStudiesBySlug } from "@/data/caseStudies";
+import { caseStudies, caseStudiesBySlug } from "@/data/caseStudies";
 
 // Page chrome in the writeup's own language, so a German case study doesn't
 // open with "Back to case studies" and close with a set-prep pitch.
@@ -17,6 +17,7 @@ const COPY = {
     stack: "Stack",
     published: "Published",
     cta: "Talk about your set prep →",
+    more: "More case studies",
   },
   de: {
     locale: "de-DE",
@@ -26,6 +27,7 @@ const COPY = {
     stack: "Stack",
     published: "Veröffentlicht",
     cta: "Kontakt aufnehmen →",
+    more: "Weitere Case Studies",
   },
 } as const;
 
@@ -59,6 +61,8 @@ const CaseStudy = () => {
   }
 
   const copy = COPY[study.lang];
+  // /work's order puts the featured esports studies first, so every reader is led to those.
+  const more = caseStudies.filter((s) => s.slug !== study.slug).slice(0, 2);
 
   // Only render the rows the frontmatter actually fills - an empty "Role"
   // column looks worse than no column.
@@ -143,6 +147,29 @@ const CaseStudy = () => {
               {study.ctaLabel ?? copy.cta}
             </Link>
           </div>
+
+          {more.length > 0 && (
+            <nav aria-label={copy.more} className="mt-16">
+              <p className="meta-label text-muted-foreground">{copy.more}</p>
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                {more.map((s) => (
+                  <li key={s.slug}>
+                    <Link
+                      to={`/work/${s.slug}`}
+                      hrefLang={s.lang}
+                      lang={s.lang}
+                      className="group block h-full rounded-lg border border-border/50 p-5 transition-colors hover:border-clash-gold/50"
+                    >
+                      {s.eyebrow && <span className="meta-label text-clash-gold">{s.eyebrow}</span>}
+                      <span className="mt-2 block font-semibold text-foreground transition-colors group-hover:text-clash-gold">
+                        {s.title}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
       </article>
       </main>

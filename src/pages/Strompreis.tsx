@@ -378,7 +378,9 @@ const Strompreis = () => {
         </header>
 
         {isLoading && (
-          <div className="py-16" aria-busy="true">
+          // As tall as the screen: the finished page is much longer, so a short placeholder would show the footer
+          // first and then push it away.
+          <div className="min-h-screen py-16" aria-busy="true">
             <div className="h-14 max-w-3xl animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
             <div className="mt-10 h-72 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
           </div>
