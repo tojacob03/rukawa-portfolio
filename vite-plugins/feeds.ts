@@ -2,7 +2,7 @@ import type { Plugin } from "vite";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { marked } from "marked";
+import { renderCaseStudy } from "../src/lib/caseStudyHtml";
 
 const SITE_URL = "https://rukawaanalytics.com";
 const SITE_NAME = "Rukawa Analytics";
@@ -259,8 +259,7 @@ const breadcrumbs = (items: [string, string][]) => ({
 const pageFooter = `<nav aria-label="More"><p><a href="/">Home</a> · <a href="/work">Case studies</a> · <a href="/#contact">Contact</a> · <a href="mailto:till@rukawaanalytics.com">till@rukawaanalytics.com</a></p></nav>`;
 
 function caseStudyHtml(study: CaseStudyMeta): string {
-  const body = (marked.parse(study.body, { async: false }) as string)
-    .replace(/<img /g, '<img loading="lazy" ');
+  const body = renderCaseStudy(study.body);
   const facts = [
     study.role && `<dt>Role</dt><dd>${escapeHtml(study.role)}</dd>`,
     study.stack && `<dt>Stack</dt><dd>${escapeHtml(study.stack)}</dd>`,
@@ -394,6 +393,15 @@ ${projects}
 `;
 }
 
+/** Case study text without page-only markup: a video becomes a link, image sizes go, links are absolute. */
+function plainMarkdown(body: string): string {
+  return body
+    .trim()
+    .replace(/<video[^>]*aria-label="([^"]*)"[^>]*>\s*<source src="([^"]+)"[\s\S]*?<\/video>/g, "[Video: $1]($2)")
+    .replace(/ "\d+x\d+"\)/g, ")")
+    .replace(/\]\(\//g, `](${SITE_URL}/`);
+}
+
 function buildLlmsFullTxt(studies: CaseStudyMeta[]): string {
   const parts = studies.map((s) => `# ${s.title}
 
@@ -403,7 +411,7 @@ Author: Till Oscar Jacob (Rukawa)
 
 ${s.summary}
 
-${s.body.trim().replace(/\]\(\//g, `](${SITE_URL}/`)}
+${plainMarkdown(s.body)}
 `);
   return `# ${SITE_NAME}: case studies in full\n\nBy Till Oscar Jacob (Rukawa), esports analyst. Index: ${SITE_URL}/llms.txt\n\n${parts.join("\n---\n\n")}`;
 }

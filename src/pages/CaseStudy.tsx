@@ -1,10 +1,10 @@
 import { useEffect, useMemo } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
-import { marked } from "marked";
 import { ArrowLeft } from "lucide-react";
 import SiteNav from "@/components/portfolio/SiteNav";
 import Footer from "@/components/portfolio/Footer";
 import { caseStudies, caseStudiesBySlug } from "@/data/caseStudies";
+import { renderCaseStudy } from "@/lib/caseStudyHtml";
 
 // Page chrome in the writeup's own language, so a German case study doesn't
 // open with "Back to case studies" and close with a set-prep pitch.
@@ -16,6 +16,7 @@ const COPY = {
     duration: "Duration",
     stack: "Stack",
     published: "Published",
+    updated: "Updated",
     cta: "Talk about your set prep →",
     more: "More case studies",
   },
@@ -26,6 +27,7 @@ const COPY = {
     duration: "Zeitraum",
     stack: "Stack",
     published: "Veröffentlicht",
+    updated: "Aktualisiert",
     cta: "Kontakt aufnehmen →",
     more: "Weitere Case Studies",
   },
@@ -42,7 +44,7 @@ const CaseStudy = () => {
   const { slug } = useParams<{ slug: string }>();
   const study = slug ? caseStudiesBySlug[slug] : undefined;
 
-  const html = useMemo(() => (study ? marked.parse(study.content, { async: false }) : ""), [study]);
+  const html = useMemo(() => (study ? renderCaseStudy(study.content) : ""), [study]);
 
   // Tab title during in-app navigation. Crawlers and link previews get the
   // same data from the prerendered /work/<slug>/index.html instead, since
@@ -71,6 +73,7 @@ const CaseStudy = () => {
     study.duration && { label: copy.duration, value: study.duration },
     study.stack.length > 0 && { label: copy.stack, value: study.stack.join(", ") },
     study.date && { label: copy.published, value: formatDate(study.date, copy.locale) },
+    study.updated && { label: copy.updated, value: formatDate(study.updated, copy.locale) },
   ].filter(Boolean) as { label: string; value: string }[];
 
   return (
