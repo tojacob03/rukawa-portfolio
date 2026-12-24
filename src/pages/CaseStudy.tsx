@@ -150,7 +150,7 @@ const CaseStudy = () => {
 
           {more.length > 0 && (
             <nav aria-label={copy.more} className="mt-16">
-              <h2 className="meta-label text-muted-foreground">{copy.more}</h2>
+              <p className="meta-label text-muted-foreground">{copy.more}</p>
               <ul className="mt-4 grid gap-4 sm:grid-cols-2">
                 {more.map((s) => (
                   <li key={s.slug}>
