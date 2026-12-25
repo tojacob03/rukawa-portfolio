@@ -3,9 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 const STATS_URL = "https://rudopohqygznwhudyohf.supabase.co/functions/v1/public-stats";
 
 export interface PublicStatsPayload {
-  battlesAnalyzed30d: number;
-  topFriendlyPlayer: { tag: string; name: string | null; count: number } | null;
-  activeDossiers: number;
+  battlesAnalyzed30d: number | null;
+  activeDossiers: number | null;
   topMetaDeck: {
     cards: {
       id: number;
