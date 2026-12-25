@@ -272,7 +272,7 @@ const ClientPortal = () => {
 
   if (client) {
     return (
-      <div className="min-h-screen bg-background p-4">
+      <main className="min-h-screen bg-background p-4">
         <div className="max-w-6xl mx-auto">
           <div className="flex justify-between items-center mb-8">
             <div className="flex items-center gap-3">
@@ -389,18 +389,18 @@ const ClientPortal = () => {
             sessionToken={client.sessionToken}
           />
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <main className="min-h-screen bg-background flex items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="flex justify-center mb-4">
             <Shield className="h-12 w-12 text-primary" />
           </div>
-          <CardTitle className="text-2xl">Client Portal</CardTitle>
+          <h1 className="text-2xl font-semibold leading-none">Client Portal</h1>
           <p className="text-muted-foreground">
             Enter your login code
           </p>
@@ -440,7 +440,7 @@ const ClientPortal = () => {
           </form>
         </CardContent>
       </Card>
-    </div>
+    </main>
   );
 };
 

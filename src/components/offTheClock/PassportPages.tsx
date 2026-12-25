@@ -51,7 +51,7 @@ const Sheet = ({ n, inked, className = "", children }: { n: number; inked: boole
 
 export const Cover = ({ onOpen }: { onOpen: () => void }) => (
   <div className="pp-inner pp-leather pp-cover-front">
-    <button type="button" className="pp-cover-face" onClick={onOpen} aria-label="Open the passport">
+    <button type="button" className="pp-cover-face" onClick={onOpen}>
       <span className="pp-foil pp-foil-top">PASSPORT</span>
       <span className="grid justify-items-center gap-[1.2em]">
         <svg className="pp-emblem" viewBox="-60 -60 120 120" aria-hidden="true" fill="none" stroke="url(#pp-foil)" strokeWidth={1.8}>

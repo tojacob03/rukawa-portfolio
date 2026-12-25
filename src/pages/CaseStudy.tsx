@@ -1,10 +1,12 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import SiteNav from "@/components/portfolio/SiteNav";
 import Footer from "@/components/portfolio/Footer";
+import LeadVideo from "@/components/portfolio/LeadVideo";
+import ShotViewer, { type Shot } from "@/components/portfolio/ShotViewer";
 import { caseStudies, caseStudiesBySlug } from "@/data/caseStudies";
-import { renderCaseStudy } from "@/lib/caseStudyHtml";
+import { renderCaseStudy, splitLead } from "@/lib/caseStudyHtml";
 
 // Page chrome in the writeup's own language, so a German case study doesn't
 // open with "Back to case studies" and close with a set-prep pitch.
@@ -19,6 +21,8 @@ const COPY = {
     updated: "Updated",
     cta: "Talk about your set prep →",
     more: "More case studies",
+    tour: "Watch the tour",
+    viewer: { close: "Close", previous: "Previous picture", next: "Next picture" },
   },
   de: {
     locale: "de-DE",
@@ -30,6 +34,8 @@ const COPY = {
     updated: "Aktualisiert",
     cta: "Kontakt aufnehmen →",
     more: "Weitere Case Studies",
+    tour: "Rundgang ansehen",
+    viewer: { close: "Schließen", previous: "Vorheriges Bild", next: "Nächstes Bild" },
   },
 } as const;
 
@@ -44,7 +50,22 @@ const CaseStudy = () => {
   const { slug } = useParams<{ slug: string }>();
   const study = slug ? caseStudiesBySlug[slug] : undefined;
 
-  const html = useMemo(() => (study ? renderCaseStudy(study.content) : ""), [study]);
+  const { lead, body } = useMemo(() => splitLead(study ? renderCaseStudy(study.content) : ""), [study]);
+
+  // The screenshots of the text, for the viewer: read from the page when one of them is opened.
+  const text = useRef<HTMLDivElement>(null);
+  const [shots, setShots] = useState<Shot[]>([]);
+  const [open, setOpen] = useState<number | null>(null);
+
+  const openShot = (e: MouseEvent) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>(".case-shot a");
+    // A click for a new tab or window keeps its meaning and shows the picture's file.
+    if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const links = [...(text.current?.querySelectorAll<HTMLAnchorElement>(".case-shot a") ?? [])];
+    setShots(links.map((a) => ({ src: a.href, alt: a.querySelector("img")?.alt ?? "" })));
+    setOpen(links.indexOf(link));
+  };
 
   // Tab title during in-app navigation. Crawlers and link previews get the
   // same data from the prerendered /work/<slug>/index.html instead, since
@@ -96,6 +117,8 @@ const CaseStudy = () => {
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{study.summary}</p>
 
+          {lead && <LeadVideo key={study.slug} lead={lead} label={copy.tour} />}
+
           {(study.metric || study.stats.length > 0) && (
             <div className="mt-10 flex flex-col gap-8 sm:flex-row sm:items-end">
               {study.metric && (
@@ -138,9 +161,12 @@ const CaseStudy = () => {
           )}
 
           <div
+            ref={text}
+            onClick={openShot}
             className="prose prose-invert prose-headings:font-semibold prose-headings:text-foreground prose-p:leading-relaxed prose-p:text-muted-foreground prose-a:text-clash-gold mt-12 max-w-none"
-            dangerouslySetInnerHTML={{ __html: html }}
+            dangerouslySetInnerHTML={{ __html: body }}
           />
+          <ShotViewer shots={shots} index={open} onIndex={setOpen} copy={copy.viewer} />
 
           <div className="mt-16 border-t border-border/50 pt-8">
             <Link

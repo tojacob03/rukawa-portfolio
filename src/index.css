@@ -277,6 +277,95 @@ html.lenis body {
     transition: var(--transition-smooth);
   }
 
+  /* Case study media: from laptop size on, the tour and the screenshots are
+     wider than the text column, so the interface in them can be read. */
+  @media (min-width: 1024px) {
+    .case-wide {
+      --wide: min(70rem, 100vw - 6rem);
+      width: var(--wide);
+      margin-left: calc((100% - var(--wide)) / 2);
+    }
+  }
+
+  /* clip, not hidden: hidden would make a scroll container and hold the tour's sticky button. */
+  .case-frame,
+  .case-shot a {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.625rem;
+  }
+
+  .case-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .case-shot a {
+    cursor: zoom-in;
+    transition: border-color 0.2s ease;
+  }
+
+  .case-shot a:hover {
+    border-color: hsl(var(--clash-gold) / 0.6);
+  }
+
+  /* The sign that a screenshot opens: there is no pointer on a phone to show it. */
+  .case-shot a::after {
+    content: "";
+    position: absolute;
+    right: 0.625rem;
+    bottom: 0.625rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.375rem;
+    background: hsl(var(--background) / 0.88) center / 1rem no-repeat
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8e6dd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E");
+  }
+
+  .prose .case-shot img {
+    width: 100%;
+    margin: 0;
+  }
+
+  /* The viewer: small screens keep the picture at a readable width and move
+     it with the finger; large ones fit it into the window. */
+  .case-viewer {
+    display: grid;
+    place-items: safe center;
+  }
+
+  /* A phone held sideways needs its height for the picture. */
+  @media (max-height: 500px) {
+    .case-viewer-caption {
+      display: none;
+    }
+  }
+
+  .case-viewer img {
+    width: 75rem;
+    max-width: none;
+    height: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .case-viewer {
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      padding-inline: 1.25rem;
+    }
+
+    .case-viewer img {
+      width: auto;
+      max-width: 100%;
+      max-height: 100%;
+      min-height: 0;
+      border-radius: 0.5rem;
+    }
+  }
+
   /* Small label for dates, units and step names: sentence case in the
      text face at a readable size, not tiny tracked monospace caps. */
   .meta-label {

@@ -153,7 +153,7 @@ em { font-style: italic; }
 .verb__note { position: absolute; left: var(--margin); bottom: var(--margin); z-index: 3; max-width: 34ch; background: var(--bg); padding: 1rem 1.25rem; font-size: var(--step-body); line-height: 1.45; }
 
 /* interface fragments drawn in HTML: the reports' own grammar (data-ui keeps its rules) */
-.ui { width: min(100%, 72rem); background: var(--surface); color: var(--muted); font-size: var(--step-body); line-height: 1.4; opacity: .5; }
+.ui { width: min(100%, 72rem); background: var(--surface); color: var(--muted); font-size: var(--step-body); line-height: 1.4; }
 .ui__bar { display: flex; justify-content: space-between; padding: 1.15rem 1.75rem; background: var(--raise); }
 .ui table { width: 100%; border-collapse: collapse; }
 .ui td, .ui th { padding: 1.15rem 1.75rem; text-align: left; font-weight: 400; white-space: nowrap; }
@@ -257,8 +257,9 @@ em { font-style: italic; }
   html.mo [data-rise] > * { opacity: 0; transform: translateY(24px); transition: opacity var(--t-reveal) var(--ease-out), transform var(--t-reveal) var(--ease-out); transition-delay: calc(var(--i, 0) * 75ms); }
   html.mo [data-rise].is-in > *, html.mo-safe [data-rise] > * { opacity: 1; transform: none; }
   .marquee__track { will-change: transform; }
-  .verb__pic .ui { transition: opacity var(--t-reveal) ease, transform 1.2s var(--ease-out); transform: scale(.94); }
-  .verb.is-in .verb__pic .ui { transform: none; }
+  /* the interface behind a verb comes up to full strength once, when its panel arrives */
+  html.mo .verb__pic .ui { opacity: .4; transform: scale(.94); transition: opacity var(--t-reveal) ease, transform 1.2s var(--ease-out); }
+  html.mo .verb.is-in .verb__pic .ui, html.mo-safe .verb__pic .ui { opacity: 1; transform: none; }
   .field button { transition: transform var(--t-press) var(--ease-out), background-color var(--t-ui) var(--ease-out), color var(--t-ui) var(--ease-out); }
   .field button svg { transition: opacity var(--t-ui) var(--ease-out), scale var(--t-ui) var(--ease-out); }
   .send__check { scale: .6; }

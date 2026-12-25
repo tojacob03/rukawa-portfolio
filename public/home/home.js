@@ -13,15 +13,6 @@ const rise = new IntersectionObserver((entries) => {
 }, { rootMargin: "0px 0px -12% 0px" });
 document.querySelectorAll("[data-rise], .verb").forEach((el) => rise.observe(el));
 
-// The interface behind each verb comes up to full strength while its panel is on screen.
-const lit = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    const ui = e.target.querySelector(".ui");
-    if (ui) ui.style.opacity = e.intersectionRatio > 0.35 ? "0.62" : "0.5";
-  }
-}, { threshold: [0, 0.35, 0.7] });
-document.querySelectorAll(".verb").forEach((el) => lit.observe(el));
-
 // My local time, in the hero and in the stub, so a team in another time zone sees when I am awake.
 const clocks = document.querySelectorAll("[data-clock]");
 const tick = () => {
