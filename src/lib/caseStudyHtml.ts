@@ -5,13 +5,14 @@ import { marked } from "marked";
  *
  * The title of an image can hold its size: ![alt](/shot.jpg "1920x1200"). It becomes width and
  * height, so the browser keeps the space free and the text does not jump when the image arrives.
+ * "1920x1200 left" also tells the viewer to start at the left edge on a phone, for tables and text.
  *
  * An image on its own line links to its file. The page opens it in the viewer; without JavaScript,
  * or in a new tab, the link still shows the picture in full size.
  */
 export function renderCaseStudy(markdown: string): string {
   return (marked.parse(markdown, { async: false }) as string)
-    .replace(/ title="(\d+)x(\d+)"/g, ' width="$1" height="$2"')
+    .replace(/ title="(\d+)x(\d+)( left)?"/g, (_, width, height, left) => ` width="${width}" height="${height}"${left ? ' data-start="left"' : ""}`)
     .replace(/<img /g, '<img loading="lazy" decoding="async" ')
     .replace(/<p>(<img [^>]*\bsrc="([^"]+)"[^>]*>)<\/p>/g, '<p class="case-shot case-wide"><a href="$2">$1</a></p>');
 }

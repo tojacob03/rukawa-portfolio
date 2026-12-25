@@ -63,7 +63,12 @@ const CaseStudy = () => {
     if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const links = [...(text.current?.querySelectorAll<HTMLAnchorElement>(".case-shot a") ?? [])];
-    setShots(links.map((a) => ({ src: a.href, alt: a.querySelector("img")?.alt ?? "" })));
+    setShots(
+      links.map((a) => {
+        const img = a.querySelector("img");
+        return { src: a.href, alt: img?.alt ?? "", start: img?.dataset.start === "left" ? "left" : "middle" };
+      }),
+    );
     setOpen(links.indexOf(link));
   };
 
