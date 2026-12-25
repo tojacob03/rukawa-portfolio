@@ -31,7 +31,7 @@ That leaves 5,334 tested duels from 214 players. A hit is strict: the exact eigh
 
 ## What came out
 
-| | First guess right | In the top three |
+| Game of the duel | First guess right | In the top three |
 | --- | --- | --- |
 | Game 1 (opener) | 21.5 % | 40.2 % |
 | Game 2 | 27.7 % | 57.3 % |

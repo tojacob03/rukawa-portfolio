@@ -7,14 +7,14 @@ date: 2026-11-13
 updated: 2026-12-24
 metric: 25
 metricLabel: games the official battle log keeps per player; Draft Room stores every sync
-stats: 27 : 1 | weight of a game between two teams against a ranked game; 20 | games a map record needs before it outweighs the prior; 177 | automated tests, from the model to the report
+stats: 27 : 1 | weight of a game between two teams against a ranked game; 20 | games a map record needs before it outweighs the prior; 185 | automated tests, from the model to the report
 ogImage: /og/draft-room.png
 role: Design, build & analysis
 stack: TypeScript, React, TanStack Start, Postgres, Brawl Stars API
 ctaLabel: Ask me for a walkthrough →
 ---
 
-<video controls playsinline preload="none" width="1920" height="1080" poster="/projects/draft-room/tour.jpg" aria-label="Tour of the Draft Room demo: scouting an opponent, preparing the five maps and following a match on the draft board"><source src="/projects/draft-room/tour.mp4" type="video/mp4"></video>
+<video controls playsinline preload="none" data-length="1:29" width="1920" height="1080" poster="/projects/draft-room/tour.jpg" aria-label="Tour of the Draft Room demo: scouting an opponent, preparing the five maps and following a match on the draft board"><source src="/projects/draft-room/tour.mp4" type="video/mp4"></video>
 
 *A short tour of the demo, without sound. All teams and players in it are invented.*
 
