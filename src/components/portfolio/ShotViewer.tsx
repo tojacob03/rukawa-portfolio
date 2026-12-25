@@ -5,6 +5,8 @@ import { getLenis } from "@/lib/smoothScroll";
 export interface Shot {
   src: string;
   alt: string;
+  /** Where a picture wider than the screen begins: at its left edge (tables, text) or in the middle. */
+  start: "left" | "middle";
 }
 
 interface Props {
@@ -21,7 +23,7 @@ const BUTTON =
 /**
  * A case study's screenshots in full size. The native dialog brings the focus trap, Escape and the
  * way back to the picture that was tapped. On a wide screen the picture fits the window; on a phone
- * it stays wide enough to read and is moved with the finger, starting in the middle.
+ * it stays wide enough to read and is moved with the finger, starting where the picture says.
  */
 const ShotViewer = ({ shots, index, onIndex, copy }: Props) => {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -44,9 +46,9 @@ const ShotViewer = ({ shots, index, onIndex, copy }: Props) => {
     };
   }, [open]);
 
-  const centre = () => {
+  const place = (start: Shot["start"]) => {
     const el = area.current;
-    if (el) el.scrollTo({ left: (el.scrollWidth - el.clientWidth) / 2, top: 0, behavior: "instant" });
+    if (el) el.scrollTo({ left: start === "left" ? 0 : (el.scrollWidth - el.clientWidth) / 2, top: 0, behavior: "instant" });
   };
 
   const step = (by: number) => {
@@ -101,7 +103,7 @@ const ShotViewer = ({ shots, index, onIndex, copy }: Props) => {
             className="case-viewer min-h-0 flex-1 overflow-auto overscroll-contain"
             onClick={(e) => e.target === e.currentTarget && onIndex(null)}
           >
-            <img key={shot.src} src={shot.src} alt={shot.alt} onLoad={centre} />
+            <img key={shot.src} src={shot.src} alt={shot.alt} onLoad={() => place(shot.start)} />
           </div>
           <p className="case-viewer-caption mx-auto max-w-4xl px-5 py-3 text-center text-xs leading-relaxed text-muted-foreground sm:text-sm" aria-hidden="true">
             {shot.alt}
