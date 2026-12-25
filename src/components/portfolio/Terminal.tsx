@@ -28,6 +28,9 @@ const ABOUT_LINES = [
   "Open for League of Legends and Brawl Stars teams in 2027.",
 ];
 
+// A number the endpoint could not read shows as a dash, never as 0.
+const count = (n: unknown) => (typeof n === "number" && n > 0 ? n.toLocaleString("en-US") : "—");
+
 async function runCommand(raw: string): Promise<Line[]> {
   const cmd = raw.trim().toLowerCase();
 
@@ -44,15 +47,11 @@ async function runCommand(raw: string): Promise<Line[]> {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         return [
-          { type: "output", text: `battles analyzed (30d): ${data.battlesAnalyzed30d ?? "—"}` },
-          { type: "output", text: `active dossiers: ${data.activeDossiers ?? "—"}` },
+          { type: "output", text: `games analyzed (30d): ${count(data.battlesAnalyzed30d)}` },
+          { type: "output", text: `active dossiers: ${count(data.activeDossiers)}` },
           {
             type: "output",
-            text: `top friendly grinder: ${data.topFriendlyPlayer?.name ?? data.topFriendlyPlayer?.tag ?? "—"}`,
-          },
-          {
-            type: "output",
-            text: `top meta deck: ${data.topMetaDeck?.cards?.map((c: { name: string }) => c.name).join(", ") ?? "—"}`,
+            text: `top meta deck (7d): ${data.topMetaDeck?.cards?.map((c: { name: string }) => c.name).join(", ") ?? "—"}`,
           },
         ];
       } catch {
